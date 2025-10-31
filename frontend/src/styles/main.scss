@@ -1,0 +1,177 @@
+// Variables
+$primary-color: #1890ff;
+$secondary-color: #52c41a;
+$text-color: #262626;
+$border-color: #d9d9d9;
+$background-color: #f5f5f5;
+$error-color: #ff4d4f;
+$success-color: #52c41a;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@mixin card {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  @include shadow;
+}
+
+// Global styles - Base styles now in index.css to avoid conflicts with Tailwind
+
+// Auth pages
+.auth-container {
+  @include flex-center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  .auth-card {
+    @include card;
+    width: 100%;
+    max-width: 450px;
+    margin: 20px;
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: $text-color;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #8c8c8c;
+      margin-bottom: 32px;
+    }
+
+    .error-message {
+      color: $error-color;
+      padding: 12px;
+      background: #fff2f0;
+      border: 1px solid #ffccc7;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 16px;
+
+      a {
+        color: $primary-color;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Forms list page
+.forms-list-container {
+  padding: 24px;
+
+  .forms-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .forms-title {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .forms-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .welcome-text {
+        color: #8c8c8c;
+      }
+    }
+  }
+
+  .forms-toolbar {
+    margin-bottom: 24px;
+  }
+
+  .forms-empty-card {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 200px);
+    
+    .ant-card {
+      width: 100%;
+      border: 2px solid #e0e0e0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      padding: 40px 60px;
+      
+      .ant-empty {
+        .ant-empty-image {
+          height: 120px;
+          
+          svg {
+            width: 120px;
+            height: 120px;
+          }
+        }
+        
+        .ant-empty-description {
+          font-size: 18px;
+          color: #595959;
+          margin-top: 20px;
+        }
+        
+        .ant-btn {
+          margin-top: 24px;
+          padding: 12px 32px;
+          height: auto;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+
+  .forms-grid {
+    .ant-card-meta-avatar {
+      font-size: 18px;
+      color: $primary-color;
+    }
+  }
+}
+
+// Form builder - Now using Tailwind CSS
+// Custom fixes are in separate CSS file
+
+/* Style guide helper classes for tokens preview */
+.token-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: 6px; vertical-align: middle; }
+.token-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; }
+
+// Responsive
+@media (max-width: 768px) {
+  .auth-container .auth-card {
+    margin: 10px;
+  }
+
+  .builder-content {
+    flex-direction: column;
+
+    .builder-sidebar {
+      width: 100%;
+      border-left: none;
+      border-top: 1px solid $border-color;
+    }
+  }
+}
+
